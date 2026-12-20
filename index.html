@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Zodiac Sign Finder - Free Online Tool</title>
+<meta name="description" content="Find your zodiac sign from your birth date.">
+<style>*{box-sizing:border-box}body{font-family:Verdana,sans-serif;background:#fff5f5;color:#7f1d1d;margin:0;line-height:1.5;color-scheme:light}header{background:linear-gradient(135deg,#ff6b57,#ff9f43);color:#ffffff;text-align:center;padding:36px 16px 28px;}header h1{margin:0 0 8px;font-size:28px}header p{margin:0;opacity:.92;max-width:560px;margin-left:auto;margin-right:auto}main{max-width:680px;margin:0 auto;padding:16px}.card{background:#ffffff;border:1px solid #fecaca;border-radius:12px;padding:20px;box-shadow:0 1px 4px rgba(0,0,0,.08);margin-bottom:16px}.card h2{margin-top:0;font-size:20px}label{display:block;font-weight:600;margin:14px 0 4px}input[type=number],input[type=text],input[type=date],input[type=time],select,textarea{width:100%;padding:10px;border:1px solid #fca5a5;border-radius:10px;font-size:16px;background:#ffffff;color:#7f1d1d}textarea{min-height:120px;resize:vertical}button{background:#ff6b57;color:#ffffff;border:none;padding:12px 20px;border-radius:10px;font-size:16px;cursor:pointer;width:100%;margin-top:16px}button:hover{background:#e85d4a}button.secondary{background:#a8a29e;margin-top:8px}.result{margin-top:16px;background:#fee2e2;border-left:4px solid #ff6b57;padding:12px 16px;border-radius:10px}.result .row{display:flex;justify-content:space-between;gap:12px;padding:4px 0}.result .row b{text-align:right}.output{white-space:pre-wrap;word-break:break-word;background:#fff5f5;border:1px solid #fecaca;border-radius:10px;padding:12px;margin-top:12px;min-height:48px}.muted{color:#b91c1c;font-size:14px}table{width:100%;border-collapse:collapse;margin-top:12px;font-size:14px}th,td{border:1px solid #fecaca;padding:6px 8px;text-align:left}th{background:#fee2e2}.grid9{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.grid9 button{margin-top:0}.big{font-size:28px;text-align:center;padding:16px 0}footer{text-align:center;color:#b91c1c;font-size:14px;padding:24px 16px 32px}.swatch{height:60px;border-radius:10px;border:1px solid #fecaca;margin-top:12px}.pill{display:inline-block;background:#fee2e2;color:#991b1b;border-radius:999px;padding:2px 10px;font-size:13px;margin:2px}</style>
+</head>
+<body>
+<header><h1>Zodiac Sign Finder</h1><p>Find your zodiac sign from your birth date.</p></header>
+<main>
+<div class="card">
+<label for="d1">Birth date</label><input type="date" id="d1" value="1995-06-15"><button id="goBtn" type="button">Find sign</button><div id="output" class="output">Result will appear here.</div>
+</div>
+<div class="card"><h2>About this tool</h2><p>Find your zodiac sign from your birth date.</p><p class="muted">Free tool. Works offline in your browser. No sign-up needed.</p></div>
+</main>
+<footer><p>Zodiac Sign Finder - Built with plain HTML, CSS and JavaScript.</p></footer>
+<script>
+
+function parseD(s){ var p = String(s || '').split('-'); return new Date(+p[0], (+p[1] || 1) - 1, +p[2] || 1); }
+function pad(n){ return String(n).padStart(2, '0'); }
+function fmtDate(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function weekdayName(d){ return ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'][d.getDay()]; }
+function parseTime(s){ var p = String(s || '00:00').split(':'); return (+p[0] || 0) * 60 + (+p[1] || 0); }
+function fmtTime(mins){ mins = ((mins % 1440) + 1440) % 1440; return pad(Math.floor(mins / 60)) + ':' + pad(mins % 60); }
+
+function transform(d){ var dt = parseD(d); var m = dt.getMonth() + 1, day = dt.getDate(); var signs = [[3, 21, 4, 19, 'Aries'], [4, 20, 5, 20, 'Taurus'], [5, 21, 6, 20, 'Gemini'], [6, 21, 7, 22, 'Cancer'], [7, 23, 8, 22, 'Leo'], [8, 23, 9, 22, 'Virgo'], [9, 23, 10, 22, 'Libra'], [10, 23, 11, 21, 'Scorpio'], [11, 22, 12, 21, 'Sagittarius'], [12, 22, 1, 19, 'Capricorn'], [1, 20, 2, 18, 'Aquarius'], [2, 19, 3, 20, 'Pisces']]; for (var i = 0; i < signs.length; i++) { var s = signs[i]; if ((m === s[0] && day >= s[1]) || (m === s[2] && day <= s[3])) return 'Your zodiac sign is ' + s[4] + '.'; } return 'Capricorn'; }
+function run(){ document.getElementById('output').textContent = transform(document.getElementById('d1').value); }
+document.getElementById('goBtn').addEventListener('click', run);
+globalThis.__tool = { kind: 'date', subtype: "zodiac-sign", transform: (typeof transform === 'function' ? transform : undefined) };
+</script>
+</body>
+</html>
